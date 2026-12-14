@@ -1,0 +1,345 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyOX4EgCLLHiIC9kh6MHp3So",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/jovanmaulana/jovan/blob/main/praktikum%208\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "#nama:jovan antan maulana\n",
+        "#nim:4232501047\n",
+        "#kelas:rpe pagi b\n",
+        "#8-12-2026\n",
+        "#Praktikum 4\n",
+        "#Latihan_1.py\n",
+        "\n",
+        "import numpy as np\n",
+        "\n",
+        "suhu = np.array([71.2, 72.5, 74.1, 76.8, 79.3, 78.0, 75.4, 73.9])  # °C, jam 1-8\n",
+        "\n",
+        "\n",
+        "def rata_rata(data):\n",
+        "  \"\"\"Rata-rata array\"\"\"\n",
+        "  return data.mean()\n",
+        "\n",
+        "\n",
+        "def jumlah_di_atas(data, batas):\n",
+        "  return (data > batas).sum()\n",
+        "\n",
+        "\n",
+        "def ke_kelvin(data):\n",
+        "  \"\"\"Array suhu dalam kelvin (K = °C + 273.15).\"\"\"\n",
+        "  return data + 273.15\n",
+        "\n",
+        "\n",
+        "# ---- Pemeriksa (jangan diubah) ----\n",
+        "def cek(teks, hasil, harapan):\n",
+        "  try:\n",
+        "    benar = abs(float(hasil) - harapan) < 0.01\n",
+        "  except (TypeError, ValueError):\n",
+        "    benar = False\n",
+        "  print(\n",
+        "      (\"✓ \" if benar else \"X \")\n",
+        "      + f\"{teks} = {hasil}\"\n",
+        "      + (\"\" if benar else f\"  (harapan: {harapan})\")\n",
+        "  )\n",
+        "\n",
+        "\n",
+        "cek(\"rata_rata(suhu)\", rata_rata(suhu), 75.15)\n",
+        "cek(\"jumlah_di_atas(suhu, 75)\", jumlah_di_atas(suhu, 75), 4)\n",
+        "cek(\"jumlah_di_atas(suhu, 78)\", jumlah_di_atas(suhu, 78), 1)\n",
+        "cek(\"ke_kelvin(suhu)[0]\", ke_kelvin(suhu)[0], 344.35)\n",
+        "cek(\"ke_kelvin(suhu)[4]\", ke_kelvin(suhu)[4], 352.45)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Bz9WGg7NCqk3",
+        "outputId": "ba890739-eae4-431e-beff-0427d1f0208b"
+      },
+      "execution_count": 6,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "✓ rata_rata(suhu) = 75.15\n",
+            "✓ jumlah_di_atas(suhu, 75) = 4\n",
+            "✓ jumlah_di_atas(suhu, 78) = 1\n",
+            "✓ ke_kelvin(suhu)[0] = 344.34999999999997\n",
+            "✓ ke_kelvin(suhu)[4] = 352.45\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "#nama:jovan antan maulana\n",
+        "#nim:4232501047\n",
+        "#kelas:rpe pagi b\n",
+        "#8-12-2026\n",
+        "#Praktikum 4\n",
+        "#Latihan_2.py\n",
+        "\n",
+        "import pandas as pd\n",
+        "\n",
+        "unit = pd.DataFrame({\n",
+        "    \"unit\": [\"U1\", \"U2\", \"U3\", \"U4\"],\n",
+        "    \"kapasitas_mw\": [330, 330, 660, 660],\n",
+        "    \"output_mw\": [301.2, 250.0, 612.0, 640.5],\n",
+        "})\n",
+        "\n",
+        "\n",
+        "def total_output(df):\n",
+        "  \"\"\"Jumlah kolom output_mw.\"\"\"\n",
+        "  return df[\"output_mw\"].sum()\n",
+        "\n",
+        "\n",
+        "def beban_persen(df):\n",
+        "  \"\"\"Series persen beban setiap unit: output / kapasitas x 100.\"\"\"\n",
+        "  return df[\"output_mw\"] / df[\"kapasitas_mw\"] * 100\n",
+        "\n",
+        "\n",
+        "def unit_di_atas(df, batas):\n",
+        "  return list(df[beban_persen(df) > batas][\"unit\"])\n",
+        "\n",
+        "\n",
+        "# ---- Pemeriksa (jangan diubah) ----\n",
+        "def cek(teks, hasil, harapan):\n",
+        "  try:\n",
+        "    benar = (\n",
+        "        hasil == harapan\n",
+        "        if isinstance(harapan, list)\n",
+        "        else abs(float(hasil) - harapan) < 0.01\n",
+        "    )\n",
+        "  except (TypeError, ValueError):\n",
+        "    benar = False\n",
+        "  print(\n",
+        "      (\"✓ \" if benar else \"X \")\n",
+        "      + f\"{teks} = {hasil}\"\n",
+        "      + (\"\" if benar else f\"  (harapan: {harapan})\")\n",
+        "  )\n",
+        "\n",
+        "\n",
+        "cek(\"total_output(unit)\", total_output(unit), 1803.7)\n",
+        "cek(\"beban_persen(unit)[1]\", beban_persen(unit)[1], 75.76)\n",
+        "cek(\"beban_persen(unit)[3]\", beban_persen(unit)[3], 97.05)\n",
+        "cek(\"unit_di_atas(unit, 90)\", unit_di_atas(unit, 90), [\"U1\", \"U3\", \"U4\"])\n",
+        "cek(\"unit_di_atas(unit, 95)\", unit_di_atas(unit, 95), [\"U4\"])\n",
+        ""
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "xXyTNbBdD9Jb",
+        "outputId": "9e090a77-1074-4027-a359-79cd280b5b5e"
+      },
+      "execution_count": 7,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "✓ total_output(unit) = 1803.7\n",
+            "✓ beban_persen(unit)[1] = 75.75757575757575\n",
+            "✓ beban_persen(unit)[3] = 97.04545454545455\n",
+            "✓ unit_di_atas(unit, 90) = ['U1', 'U3', 'U4']\n",
+            "✓ unit_di_atas(unit, 95) = ['U4']\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "#nama:jovan antan maulana\n",
+        "#nim:4232501047\n",
+        "#kelas:rpe pagi b\n",
+        "#8-12-2026\n",
+        "#Praktikum 4\n",
+        "#Latihan_3.py\n",
+        "import pandas as pd\n",
+        "\n",
+        "df = pd.read_csv(\"ccpp.csv\")\n",
+        "\n",
+        "\n",
+        "def jumlah_jam_lembap(df, batas=90):\n",
+        "  \"\"\"Banyaknya jam dengan kelembapan RH lebih dari batas.\"\"\"\n",
+        "  return (df[\"RH\"] > batas).sum()\n",
+        "\n",
+        "\n",
+        "def rata_output_saat(df, kolom, batas):\n",
+        "  \"\"\"Rata-rata PE pada jam ketika df[kolom] lebih dari batas.\"\"\"\n",
+        "  return df[df[kolom] > batas][\"PE\"].mean()\n",
+        "\n",
+        "\n",
+        "# ---- Pemeriksa (jangan diubah) ----\n",
+        "def cek(teks, hasil, harapan):\n",
+        "  try:\n",
+        "    benar = abs(float(hasil) - harapan) < 0.01\n",
+        "  except (TypeError, ValueError):\n",
+        "    benar = False\n",
+        "  print(\n",
+        "      (\"✓ \" if benar else \"X \")\n",
+        "      + f\"{teks} = {hasil}\"\n",
+        "      + (\"\" if benar else f\"  (harapan: {harapan})\")\n",
+        "  )\n",
+        "\n",
+        "\n",
+        "cek(\"jumlah_jam_lembap(df)\", jumlah_jam_lembap(df), 1142)\n",
+        "cek(\"jumlah_jam_lembap(df, 95)\", jumlah_jam_lembap(df, 95), 437)\n",
+        "cek('rata_output_saat(df, \"AT\", 30)', rata_output_saat(df, \"AT\", 30), 432.988)\n",
+        "cek('rata_output_saat(df, \"V\", 70)', rata_output_saat(df, \"V\", 70), 434.981)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "KYnzCnlqGPlE",
+        "outputId": "9519f7d8-2e17-4f22-cc8e-65657a265a95"
+      },
+      "execution_count": 20,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "✓ jumlah_jam_lembap(df) = 1142\n",
+            "✓ jumlah_jam_lembap(df, 95) = 437\n",
+            "✓ rata_output_saat(df, \"AT\", 30) = 432.98781718963176\n",
+            "✓ rata_output_saat(df, \"V\", 70) = 434.9805539568345\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "#nama:jovan antan maulana\n",
+        "#nim:4232501047\n",
+        "#kelas:rpe pagi b\n",
+        "#8-12-2026\n",
+        "#Praktikum 3\n",
+        "#Langkah 3.3\n",
+        "\n",
+        "import pandas as pd\n",
+        "\n",
+        "df = pd.read_csv(\"ccpp.csv\")\n",
+        "\n",
+        "panas = df[df[\"AT\"] > 30]\n",
+        "dingin = df[df[\"AT\"] < 10]\n",
+        "rata_panas = panas[\"PE\"].mean()\n",
+        "rata_dingin = dingin[\"PE\"].mean()\n",
+        "\n",
+        "print(\"Jam panas  :\", len(panas), \"jam, rata-rata\", round(rata_panas, 1), \"MW\")\n",
+        "print(\"Jam dingin :\", len(dingin), \"jam, rata-rata\", round(rata_dingin, 1), \"MW\")\n",
+        "print(\"Selisih    :\", round(rata_dingin - rata_panas, 1), \"MW\")\n",
+        "print(\"Total jam  :\", len(df), \"(data asli tidak berubah)\")\n",
+        "\n",
+        "# Dari output di gambar tersebut, detail angkanya adalah:\n",
+        "# * Jam panas (AT > 30): 733 jam, rata-rata 433.0 MW\n",
+        "# * Jam dingin (AT < 10): 1155 jam, rata-rata 481.8 MW\n",
+        "# * Selisih rata-rata: 48.9 MW\n",
+        "# * Total data: 9568 jam (data df asli tetap utuh)\n",
+        "#\n",
+        "# Apakah sekarang kamu juga butuh bantuan untuk Langkah 3.4 atau Penjelasan 3.4?\n",
+        ""
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "-DM0UCSCGwW0",
+        "outputId": "1c3c2112-4fa3-4093-8728-baf095ac3bfc"
+      },
+      "execution_count": 19,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Jam panas  : 733 jam, rata-rata 433.0 MW\n",
+            "Jam dingin : 1155 jam, rata-rata 481.8 MW\n",
+            "Selisih    : 48.9 MW\n",
+            "Total jam  : 9568 (data asli tidak berubah)\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "#nama:jovan antan maulana\n",
+        "#nim:4232501047\n",
+        "#kelas:rpe pagi b\n",
+        "#8-12-2026\n",
+        "#Praktikum 3\n",
+        "#Langkah 3.4\n",
+        "import pandas as pd\n",
+        "\n",
+        "df = pd.read_csv(\"ccpp.csv\")\n",
+        "\n",
+        "panas_kering = df[(df[\"AT\"] > 30) & (df[\"RH\"] < 50)]\n",
+        "print(\"Panas dan kering:\", len(panas_kering), \"jam\")\n",
+        "\n",
+        "df[\"AT_K\"] = (df[\"AT\"] + 273.15).round(2)\n",
+        "terendah = df.sort_values(\"PE\").head(3)\n",
+        "print(terendah[[\"AT\", \"AT_K\", \"RH\", \"PE\"]])\n",
+        "\n",
+        "# ```[cite: 10]\n",
+        "#\n",
+        "# Dari output pada gambar tersebut:\n",
+        "# * Jumlah jam dengan kondisi panas dan kering (`AT > 30` dan `RH < 50`) adalah **254 jam**\n",
+        "# * Kolom baru `AT_K` dihitung dari `AT + 273.15` dan dibulatkan 2 desimal\n",
+        "# * Tiga baris dengan nilai `PE` terendah pada `df` memiliki output berturut-turut **420.26 MW**, **421.57 MW**, dan"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "9w63X5vHH5Ts",
+        "outputId": "3b2a4899-0100-4bc7-8ce9-c3db2e9de97b"
+      },
+      "execution_count": 24,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Panas dan kering: 254 jam\n",
+            "         AT    AT_K     RH      PE\n",
+            "8717  24.27  297.42  53.96  420.26\n",
+            "4218  23.00  296.15  80.29  421.57\n",
+            "2884  32.56  305.71  35.04  425.11\n"
+          ]
+        }
+      ]
+    }
+  ]
+}
